@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Linear shifts of vectorial bent functions cannot always reach the extremal value distribution of type (-)"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "In Section 7 (item 5) of their paper Value distributions of perfect nonlinear functions (Combinatorica 44(2), 2024; arXiv:2302.03121), K\"olsch and Polujan ask whether to every vectorial Boolean bent function F _2^n → _2^m (m ≥ 2) one can add suitable linear functions to get both extremal value distributions, of types (+) and (-). In this note we show that this is not always possible. Indeed, we prove the existence of a vecto"
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/kolsch-polujan-extremal-linear-shifts"
+date-released: "2026-12-11"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "Value distributions of perfect nonlinear functions"
+    identifiers:
+      - type: other
+        value: "arXiv:2302.03121"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2302.03121"
