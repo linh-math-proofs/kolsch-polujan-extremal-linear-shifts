@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "Linear shifts of vectorial bent functions cannot always reach the extremal value distribution of type (-)"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -17,7 +18,13 @@ keywords:
   - "formal verification"
 references:
   - type: article
-    title: "Value distributions of perfect nonlinear functions"
+    title: "Value Distributions of Perfect Nonlinear Functions"
+    authors:
+      - given-names: "Lukas"
+        family-names: "Kölsch"
+      - given-names: "Alexandr"
+        family-names: "Polujan"
+    year: 2023
     identifiers:
       - type: other
         value: "arXiv:2302.03121"
