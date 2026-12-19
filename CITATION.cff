@@ -10,12 +10,15 @@ authors:
 abstract: "In Section 7 (item 5) of their paper Value Distributions of Perfect Nonlinear Functions (Combinatorica 44(2), 2024; arXiv:2302.03121), Kölsch and Polujan ask whether to every vectorial Boolean bent function F : F_2^n -> F_2^m (m >= 2) one can add suitable linear functions to get both extremal value distributions, of types (+) and (-). In this note we show that this is not always possible. Indeed, we prove the existence of a vectorial bent function F : F_2^14 -> F_2^7 such that F + L is not of type (-) for any F_2-linear map L : F_2^14 -> F_2^7. This is shown by a counting argument within the Maiorana-McFarland class. In addition to the self-contained proof, the main theorem is machine-checked in Lean 4 using only standard axioms."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/kolsch-polujan-extremal-linear-shifts"
-date-released: "2026-12-08"
-doi: "10.5281/zenodo.24963003"
+date-released: "2026-12-19"
+doi: "10.5281/zenodo.24963002"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24963003"
+    value: "10.5281/zenodo.24963002"
     description: "Zenodo Concept DOI (always resolves to the latest version)"
+  - type: url
+    value: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000248&version=1"
+    description: "Palomar Registry of Lean-verified mathematics (PALOMAR-2026-12-19-000248)"
 keywords:
   - "mathematics"
   - "Lean 4"

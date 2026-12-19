@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A negative answer to Open Problem 5}, pdfauthor={Linh V. H. Le}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt}\setlength{\belowdisplayskip}{6.5pt}}
+
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\Tr}{Tr}
+
+\begin{document}
+
+{\large\textbf{A negative answer to Open Problem 5}}\\[2pt]
+Linh V. H. Le
+
+Identify $\F_2^m$ with $\F_{2^m}$ under $\langle u, v \rangle_m = \Tr(uv)$ ($\Tr := \Tr_1^m$) and $\F_2^{2m}$ with $\F_{2^m}^2$. For any $\rho \colon \F_{2^m} \to \F_{2^m}$, the Maiorana--McFarland bent map $F_\rho(x, y) = xy + \rho(y)$ already has type $(+)$ at $L_+ = 0$ (Proposition~3.2(1)), whereas for $m \ge 7$ almost no $F_\rho$ reaches type $(-)$ under any $\F_2$-linear shift $L \colon \F_{2^m}^2 \to \F_{2^m}$:
+
+\begin{enumerate}[leftmargin=*,itemsep=7.5pt,topsep=2pt]
+\item \textbf{Dual system for type $(-)$.}
+Write $\Tr\bigl(b L(x, y)\bigr) = \Tr\bigl(A(b)x + B(b)y\bigr)$ for the adjoint $\F_2$-linear maps $A, B \colon \F_{2^m} \to \F_{2^m}$. Summing over $x \in \F_{2^m}$ isolates $y = b^{-1}u$, giving $W_{F_\rho}\bigl(b, (u, v)\bigr) = 2^m (-1)^{\Tr(b\rho(b^{-1}u) + b^{-1}uv)}$ for $b \in \F_{2^m}^*$. By Theorem~4.2 and Proposition~4.5 applied to $(F_\rho + L) + \alpha$, the shift $H = F_\rho + L$ has type $(-)$ with unique preimage $H^{-1}(\alpha)$ ($\alpha \in \F_{2^m}$) if and only if $W_H(b, 0) = -2^m (-1)^{\Tr(\alpha b)}$ for all $b \in \F_{2^m}^*$. Since $W_H(b, 0) = W_{F_\rho}\bigl(b, (A(b), B(b))\bigr)$, setting $y_A(b) := b^{-1}A(b)$ gives
+\[
+  \boxed{\Tr\bigl(b\,\rho(y_A(b))\bigr) = 1 + \Tr(\alpha b) + \Tr\bigl(B(b)\,y_A(b)\bigr) \qquad \forall\, b \in \F_{2^m}^*.}
+\]
+
+\item \textbf{Zero-sum collision obstruction.}
+Let $\mathcal{R}(L, \alpha)$ be the set of maps $\rho \colon \F_{2^m} \to \F_{2^m}$ satisfying the boxed system. If $y_A(b_1) = y_A(b_2) =: y$ for distinct $b_1, b_2 \in \F_{2^m}^*$, then $b_3 := b_1 + b_2 \in \F_{2^m}^*$ satisfies $b_3 y = b_1 y + b_2 y = A(b_1) + A(b_2) = A(b_3)$, so $y_A(b_3) = y$ as well. Summing the boxed identity over $\{b_1, b_2, b_3\}$ ($b_1 + b_2 + b_3 = 0$) gives $0 = \Tr\bigl(0 \cdot \rho(y)\bigr) = (1 + 1 + 1) + 0 + 0 = 1$ in $\F_2$, so $\mathcal{R}(L, \alpha) = \emptyset$.
+
+\item \textbf{Hyperplane count for $m \ge 7$.}
+When $y_A \colon \F_{2^m}^* \to \F_{2^m}$ is injective, each $y \in y_A(\F_{2^m}^*)$ ($2^m - 1$ points) restricts $\rho(y)$ to one affine hyperplane ($2^{m-1}$ choices) while the single omitted point $y_* \in \F_{2^m} \setminus y_A(\F_{2^m}^*)$ is free ($2^m$ choices), giving $|\mathcal{R}(L, \alpha)| = 2^m (2^{m-1})^{2^m - 1} = 2^{m 2^m - (2^m - 1)}$. Over all $2^{2m^2}$ linear maps $L$ and $2^m$ vectors $\alpha$,
+\[
+  \bigl|\textstyle\bigcup_{(L, \alpha)} \mathcal{R}(L, \alpha)\bigr| \le 2^{2m^2 + m} \cdot 2^{m 2^m - (2^m - 1)} = 2^{m 2^m - (2^m - 1 - 2m^2 - m)} < 2^{m 2^m} = \bigl|\F_{2^m}^{\,\F_{2^m}}\bigr|
+\]
+for every $m \ge 7$ ($2^{874} < 2^{896}$ at $m = 7$, $n = 14$). Since any EA-image $A_1 \circ F_\rho \circ A_2 + A$ shares the value distribution of some $F_\rho + \widetilde{L} + c$, the remaining $F_\rho$ are not EA-equivalent to type $(-)$. \hfill $\blacksquare$
+\end{enumerate}
+
+\textbf{Sharp threshold ($m \le 4$ vs.\ $m = 5$).}
+Shifting $A(b)$ by $cb$ for the unique value $c \in \F_{2^m}$ omitted by $y_A$, Payne's translation-hyperoval theorem implies that $b \mapsto b^{-1}A(b)$ is injective on $\F_{2^m}^*$ precisely for the $\varphi(m)(2^m - 1)2^m$ maps $A(b) = \lambda b^{2^k} + cb$ ($\lambda \in \F_{2^m}^*$, $c \in \F_{2^m}$, $1 \le k < m$, $\gcd(k, m) = 1$). For $m \in \{2, 3\}$, taking $A(b) = b^{2^{m-1}}$ already makes $(B, \alpha) \mapsto \bigl(\Tr(\alpha b + B(b)y_A(b))\bigr)_{b \ne 0}$ onto $\F_2^{2^m - 1}$; at $m = 4$, eliminating $(B, \alpha)$ leaves $2$ or $5$ parity checks per map $A$, reducing non-reachability over all $480$ maps $A$ (modulo the $20$-bit space of $\F_2$-affine maps in $y$, leaving $44$ bits of $\rho$) to an unsatisfiable $480$-clause XOR-CNF SAT instance, so \emph{every} $F_\rho$ reaches type $(-)$ for $m \le 4$ (matching Section~5). At $m = 5$ ($n = 10$), however, the quadratic map $F(x, y) = xy + y^{12}$ on $\F_{2^5}^2$ already misses type $(-)$ under all $2^{50}$ linear shifts $L$. Palomar Registry: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000248&version=1}{\texttt{PALOMAR-2026-12-19-000248}}.
+
+\end{document}

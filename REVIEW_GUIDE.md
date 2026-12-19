@@ -2,7 +2,8 @@
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
 
-- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24963003](https://doi.org/10.5281/zenodo.24963003)
+- **Palomar Registry (Lean-verified):** [PALOMAR-2026-12-19-000248](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000248&version=1)
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24963002](https://doi.org/10.5281/zenodo.24963002)
 - **Source problem:** [arXiv:2302.03121](https://arxiv.org/abs/2302.03121)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -20,7 +21,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `KolschPolujan2302.main_target`
 - **Exported answer/definition(s):** `KolschPolujan2302.answer`
-- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
+- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
 
 ### Verbatim `Challenge.lean`
 
@@ -182,23 +183,20 @@ end
 
 Defs.lean defines the inner product, Walsh transform, bent and vectorial bent functions, fiber cardinalities, extremal value distributions of types (+) and (-), and ExtremalLinearShiftQuestion (matching Challenge.lean). Lane1Disproof.lean transports GF(2^7) field multiplication onto F_2^7, constructs the Maiorana-McFarland family F_G(x, y) = F_0(x, y) + G(y), proves every F_G is vectorial bent (Lemma 1), derives the dual affine hyperplane constraints from type (-) (Lemma 2), rules out collisions via the characteristic-2 three-term sum b_1 + b_2 + b_3 = 0 (Lemma 3), and concludes by counting 2^105 * 2^769 = 2^874 < 2^896. Solution.lean assembles answer := false and main_target.
 
-Total Lean source: **8 modules** (**3,139 lines**).
+Total Lean source: **4 modules** (**1,013 lines**).
 
 | module | lines | key declarations / role |
 |---|---:|---|
 | [`Challenge.lean`](Challenge.lean) | 132 | `dot` (L15), `walsh` (L20), `IsBent` (L25), `IsVectorialBent` (L31), `fiberCard` (L35), `IsAlmostBalancedMinus` (L42), +10 more |
 | [`Defs.lean`](Defs.lean) | 84 | `dot` (L15), `walsh` (L20), `IsBent` (L25), `IsVectorialBent` (L31), `fiberCard` (L35), `IsAlmostBalancedMinus` (L42), +3 more |
 | [`Lane1Disproof.lean`](Lane1Disproof.lean) | 777 | `Lane1_not_extremalLinearShiftQuestion` (L772) |
-| [`Lane2Disproof.lean`](Lane2Disproof.lean) | 794 | 1. Characteristic-2 Vector Helpers on `V7` and `V14` — `V7` (L15), `V14` (L16), `Mat7` (L17), `e7` (L64), `fst7` (L88), `snd7` (L89), +30 more |
-| [`Lane3PositiveM2.lean`](Lane3PositiveM2.lean) | 694 | Universal Positive Resolution at Output Dimension `m = 2` — `extremal_linear_shift_m2` (L601) |
-| [`Lane4Disproof.lean`](Lane4Disproof.lean) | 322 | Step 1: Walsh transform at `0` of any `(14, 7)` Type `(-)` function — `walsh_zero_of_almostBalancedMinus_14_7` (L16), `evalMat` (L61), `evalMat_add` (L64), `matA` (L69), `matB` (L72), `pair7_eq_sum_basis` (L75), +10 more |
-| [`Lane4GF7.lean`](Lane4GF7.lean) | 316 | Transported `GF(2^7)` field multiplication on `V7 = Fin 7 → ZMod 2` — `V7` (L16), `W14` (L17), `fst7` (L19), `snd7` (L21), `pair7` (L23), `fst7_pair7` (L27), +40 more |
 | [`Solution.lean`](Solution.lean) | 20 | `answer` (L10), `main_target` (L12) |
 
 ## 4. Verification checks and anti-cheating scan
 
-- **Static forbidden-token scan:** `files=8 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
+- **Static forbidden-token scan:** `files=4 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
+- **Palomar Registry:** Independently verified and registered as [`PALOMAR-2026-12-19-000248`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000248&version=1).
 - **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (Python 3 standard library only) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)

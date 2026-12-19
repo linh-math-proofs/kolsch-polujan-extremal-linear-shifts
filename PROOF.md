@@ -3,8 +3,9 @@
 - **Author:** Linh V. H. Le (`Unaffiliated, USA`, ORCID `0009-0009-4743-5806`)
 - **Repository:** <https://github.com/linh-math-proofs/kolsch-polujan-extremal-linear-shifts>
 - **Source problem:** arXiv:2302.03121
-- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.24963003>
-- **Canonical files:** [`NOTE.pdf`](NOTE.pdf) · [`NOTE.tex`](NOTE.tex) · [`CITATION.cff`](CITATION.cff)
+- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.24963002>
+- **Palomar Registry (Lean-verified):** [PALOMAR-2026-12-19-000248](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000248&version=1)
+- **Canonical files:** [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) · [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) · [`CITATION.cff`](CITATION.cff)
 
 ---
 ## Abstract
@@ -93,7 +94,7 @@ The argument is non-constructive. It shows that all but at most a $2^{-22}$ frac
 
 ## Verification and Acknowledgments
 
-The large language models Google Gemini 4 (Carbon, Neon) and Anthropic Claude (Fable 5.2, Opus 5.5), computational search scripts, and the Lean 4 proof assistant were used in developing, formally verifying, and preparing this note. The main theorem is machine-checked in Lean 4 using only standard axioms; the formalization and verification scripts are publicly archived at <https://github.com/linh-math-proofs/kolsch-polujan-extremal-linear-shifts>.
+The large language models Google Gemini 4 (Carbon, Neon) and Anthropic Claude (Fable 5.2, Opus 5.5), computational search scripts, and the Lean 4 proof assistant were used in developing, formally verifying, and preparing this note. The main theorem is machine-checked in Lean 4 using only standard axioms; the formalization and verification scripts are publicly archived at <https://github.com/linh-math-proofs/kolsch-polujan-extremal-linear-shifts>. The formalization is independently verified and registered in the Palomar Registry (`PALOMAR-2026-12-19-000248`, <https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000248&version=1>).
 
 ## References
 
